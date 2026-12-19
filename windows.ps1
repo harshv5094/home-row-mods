@@ -68,7 +68,7 @@ try {
 
     # Resolve source config (repo-local when available, otherwise download)
     $scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
-    $localConfig = Join-Path $scriptRoot "windows\kanata\kanata.kbd"
+    $localConfig = Join-Path $scriptRoot "kanata.kbd"
     $configDir = Join-Path $env:USERPROFILE ".config\kanata"
     $targetConfig = Join-Path $configDir "kanata.kbd"
 
@@ -80,7 +80,7 @@ try {
         Write-Info "Using local config: $localConfig"
         Copy-Item -Path $localConfig -Destination $targetConfig -Force
     } else {
-        $url = "https://raw.githubusercontent.com/harshv5094/home-row-mods/refs/heads/main/windows/kanata/kanata.kbd"
+        $url = "https://raw.githubusercontent.com/harshv5094/home-row-mods/refs/heads/main/kanata.kbd"
         Write-WarnMsg "Local config not found. Downloading from: $url"
         Invoke-WebRequest -Uri $url -OutFile $targetConfig -UseBasicParsing
     }
