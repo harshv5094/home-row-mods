@@ -115,12 +115,12 @@ main() {
 
   if [ -d "$KANATA_DIR" ]; then
     color_msg yellow "Copying kanata file"
-    cp -rf "$CLONE_DIR/kanata.kbd" "$KANATA_DIR"
+    cp -rf "$CLONE_DIR/linux/kanata/config.kbd" "$KANATA_DIR"
     cmdCheck "$?"
   else
     mkdir -p "$XDG_CONFIG_HOME/kanata"
     color_msg yellow "Copying kanata file"
-    cp -rf "$CLONE_DIR/kanata.kbd" "$KANATA_DIR"
+    cp -rf "$CLONE_DIR/linux/kanata/config.kbd" "$KANATA_DIR"
     cmdCheck "$?"
   fi
 
